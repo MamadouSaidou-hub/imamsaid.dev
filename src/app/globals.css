@@ -1328,8 +1328,8 @@ body {
 
 .finder-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
 }
 
 .finder-item {
@@ -1366,8 +1366,21 @@ body {
 
 .finder-item-name {
   font-size: 11px;
+  font-weight: 600;
   text-align: center;
   word-break: break-word;
+  color: var(--macos-text);
+}
+.finder-item-tagline {
+  font-size: 10px;
+  text-align: center;
+  color: var(--macos-text-secondary);
+  line-height: 1.3;
+  opacity: 0.8;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Finder detail */
@@ -1396,6 +1409,44 @@ body {
 .finder-detail-header h2 { font-size: 18px; font-weight: 600; }
 .finder-detail-year { font-size: 13px; color: var(--macos-text-secondary); }
 .finder-detail-desc { font-size: 14px; color: var(--macos-text-secondary); line-height: 1.6; margin-bottom: 16px; }
+.finder-detail-tagline {
+  font-size: 15px;
+  color: var(--macos-text);
+  line-height: 1.5;
+  margin: -4px 0 20px 0;
+  font-weight: 500;
+}
+.finder-detail-block {
+  margin-bottom: 18px;
+}
+.finder-detail-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--macos-text-secondary);
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+.finder-detail-text {
+  font-size: 13.5px;
+  color: var(--macos-text-secondary);
+  line-height: 1.6;
+}
+.finder-impact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.finder-impact-pill {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(48, 209, 88, 0.18), rgba(10, 132, 255, 0.14));
+  border: 0.5px solid rgba(48, 209, 88, 0.3);
+  color: var(--macos-text);
+}
 .finder-detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .finder-tag {
   font-size: 11px;
@@ -2380,7 +2431,8 @@ body {
   /* Finder inside iOS */
   .finder-sidebar { width: 128px; padding: 8px 0; }
   .finder-sidebar-item { font-size: 12px; padding: 5px 10px; }
-  .finder-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
+  .finder-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .finder-item-tagline { display: none; }
   .finder-main { padding: 12px; }
   .finder-detail-header h2 { font-size: 16px; }
   .finder-detail-desc { font-size: 13px; }

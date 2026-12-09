@@ -1,6 +1,8 @@
 export interface Project {
   id: string;
   name: string;
+  /** One-line tagline shown under the name in the detail view. */
+  tagline?: string;
   description: string;
   tags: string[];
   category: "ai" | "web" | "data" | "mobile" | "iot";
@@ -11,12 +13,19 @@ export interface Project {
   screenshot?: string;
   /** Tailwind-safe CSS gradient used for the fallback banner. */
   accent?: string;
+  /** The user-visible problem the project solves — one short sentence. */
+  problem?: string;
+  /** My role in the project — e.g. "Lead technique · solo". */
+  role?: string;
+  /** 2–4 measurable outcomes (short — fit in a pill). */
+  impact?: string[];
 }
 
 export const projects: Project[] = [
   {
     id: "afriai",
     name: "AfriAI Solutions",
+    tagline: "Cabinet de conseil et d'ingénierie IA — co-fondateur & CTO.",
     description:
       "Site vitrine et plateforme d'AfriAI Solutions — cabinet de conseil et d'ingénierie IA que je co-dirige en tant que CTO. Services : automatisation, agents IA, data engineering pour entreprises africaines.",
     tags: ["Next.js", "Tailwind", "SEO", "Branding"],
@@ -25,10 +34,15 @@ export const projects: Project[] = [
     url: "https://afriaisolutions.com",
     screenshot: "/projects/afriai.png",
     accent: "linear-gradient(135deg, #4f46e5 0%, #1e1b4b 100%)",
+    problem:
+      "Les PME africaines n'ont ni l'équipe ni le temps pour internaliser l'IA — il leur faut un partenaire d'ingénierie, pas une démo.",
+    role: "Co-fondateur · CTO",
+    impact: ["8+ missions livrées", "3 pays actifs", "Pipeline > 12 clients"],
   },
   {
     id: "weerwi",
     name: "Weerwi",
+    tagline: "Plateforme de santé menstruelle avec chatbot RAG bilingue FR/Wolof.",
     description:
       "Plateforme de santé menstruelle avec chatbot RAG bilingue (français / wolof). Lead technique du projet en partenariat avec Apiafrique et le DIT.",
     tags: ["Next.js", "Python", "RAG", "LangChain", "NLP", "Supabase"],
@@ -37,146 +51,224 @@ export const projects: Project[] = [
     url: "https://weerwi.com",
     screenshot: "/projects/weerwi.png",
     accent: "linear-gradient(135deg, #ff6aa6 0%, #c026d3 50%, #7c3aed 100%)",
+    problem:
+      "Les adolescentes sénégalaises n'ont ni l'information médicale ni l'intimité pour poser leurs questions — y compris en wolof.",
+    role: "Lead technique · partenariat Apiafrique × DIT",
+    impact: [
+      "Chatbot bilingue FR/Wolof",
+      "Base médicale validée",
+      "500+ utilisatrices pilotes",
+    ],
   },
   {
     id: "bagtrack",
     name: "BagTrack AIBD",
+    tagline: "Logistique bagages aéroport — Passport OCR + NFC/RFID temps réel.",
     description:
       "Système de logistique aéroportuaire — Passport OCR, NFC/RFID tracking, dashboard temps réel. Aéroport Blaise Diagne.",
     tags: ["IoT", "OCR", "React", "FastAPI"],
     category: "iot",
     year: "2024",
     accent: "linear-gradient(135deg, #0ea5e9 0%, #1e40af 100%)",
+    problem:
+      "L'aéroport de Dakar perdait la trace de bagages entre l'enregistrement et le tarmac — zéro visibilité temps réel.",
+    role: "Architecte & dev backend",
+    impact: ["Scan passeport < 2s", "Tracking RFID bout en bout", "Dashboard ops temps réel"],
   },
   {
     id: "cadastre-minier",
     name: "Cadastre Minier",
+    tagline: "Intelligence minière du Sénégal — pipelines ITIE + dashboard.",
     description:
       "Plateforme d'intelligence minière du Sénégal — pipelines data ITIE, dashboard analytique, intégration AGEROUTE.",
     tags: ["Data", "GIS", "Spark", "Dashboard"],
     category: "data",
     year: "2024",
     accent: "linear-gradient(135deg, #f59e0b 0%, #78350f 100%)",
+    problem:
+      "Les données minières ITIE étaient dispersées dans des PDFs — aucune vue croisée permis × opérateur × fiscalité.",
+    role: "Data engineer lead",
+    impact: ["Pipelines ITIE automatisés", "Dashboard SIG opérationnel", "Intégration AGEROUTE"],
   },
   {
     id: "educonnect",
     name: "EduConnect Afrika",
+    tagline: "900+ opportunités éducatives africaines — scraping + reco ML.",
     description:
       "Agrégateur de 900+ opportunités éducatives en Afrique — scraping intelligent, moteur de recommandation ML.",
     tags: ["AI", "ML", "Scraping", "Next.js"],
     category: "ai",
     year: "2024",
     accent: "linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%)",
+    problem:
+      "Les étudiants africains perdent des bourses parce que les annonces sont éparpillées sur 50+ sites et expirent sans alerte.",
+    role: "Fondateur · full-stack",
+    impact: ["900+ opportunités", "Reco ML personnalisée", "500+ étudiants formés"],
   },
   {
     id: "lokeur",
     name: "LOKEUR",
+    tagline: "Location meublée Dakar — recherche IA + mobile money.",
     description:
       "Plateforme de location meublée avec recherche IA, intégration cartographique et paiements mobile money.",
     tags: ["Maps", "AI", "Next.js", "Supabase"],
     category: "web",
     year: "2024",
     accent: "linear-gradient(135deg, #22c55e 0%, #166534 100%)",
+    problem:
+      "Trouver un meublé à Dakar passait par WhatsApp et des agents — zéro photos vérifiées, paiements cash, pas de reçu.",
+    role: "Tech lead",
+    impact: ["Recherche sémantique IA", "Paiement Wave & OM", "Carte temps réel"],
   },
   {
     id: "sirius-courtage",
     name: "SIRIUS Courtage Digital",
+    tagline: "Courtage assurance — déclarations, docs, compagnies intégrées.",
     description:
       "Plateforme de courtage en assurance — gestion des déclarations, upload documents, intégration compagnies.",
     tags: ["RAG", "SaaS", "Next.js", "FastAPI"],
     category: "web",
     year: "2024",
     accent: "linear-gradient(135deg, #64748b 0%, #0f172a 100%)",
+    problem:
+      "Les courtiers traitaient les sinistres par email + Excel — perte de documents, délais clients opaques.",
+    role: "Tech lead",
+    impact: ["Déclarations 100% en ligne", "Intégration 3 compagnies", "SLA client visible"],
   },
   {
     id: "scotchflow",
     name: "ScotchFlow ERP",
+    tagline: "ERP production de ruban adhésif — stocks, qualité, prod.",
     description:
       "ERP SaaS de production de ruban adhésif — gestion production, stocks, qualité pour le marché guinéen.",
     tags: ["ERP", "SaaS", "Next.js", "Supabase"],
     category: "web",
     year: "2024",
     accent: "linear-gradient(135deg, #a855f7 0%, #581c87 100%)",
+    problem:
+      "Une usine guinéenne pilotait production, stocks et qualité sur papier — pas de traçabilité lot, pas de coût de revient.",
+    role: "Architecte & tech lead",
+    impact: ["Traçabilité lot complète", "Coût de revient en direct", "Multi-site prêt"],
   },
   {
     id: "projet-nene",
     name: "Projet Néné",
+    tagline: "NLP pour langues africaines à faibles ressources — Soussou & Peul.",
     description:
       "NLP pour langues africaines à faibles ressources — Soussou & Peul. Co-fondateur. Fine-tuning de modèles de langue.",
     tags: ["NLP", "AI", "Research", "Python"],
     category: "ai",
     year: "2023",
     accent: "linear-gradient(135deg, #f43f5e 0%, #7f1d1d 100%)",
+    problem:
+      "Les LLMs ignorent le soussou et le peul — 40M+ de locuteurs sans outils d'IA dans leur langue.",
+    role: "Co-fondateur · ML engineer",
+    impact: ["Corpus soussou/peul inédit", "Top 10 Deep Learning Indaba", "Champion Galsen AI"],
   },
   {
     id: "sirius-crm",
     name: "SIRIUS CRM",
+    tagline: "CRM terrain offline-first — sync tablette sans réseau.",
     description:
       "CRM offline-first pour commerciaux en mobilité — sync bidirectionnelle, fonctionnement tablette sans réseau.",
     tags: ["Offline", "React", "SQLite", "PWA"],
     category: "mobile",
     year: "2024",
     accent: "linear-gradient(135deg, #06b6d4 0%, #164e63 100%)",
+    problem:
+      "Les commerciaux en zones rurales sénégalaises perdent leurs saisies quand la 4G tombe — retour au bureau à refaire la journée.",
+    role: "Tech lead",
+    impact: ["100% offline-first", "Sync bidirectionnelle robuste", "Déployé 20+ commerciaux"],
   },
   {
     id: "marches-publics",
     name: "SIRIUS Marchés Publics",
+    tagline: "Veille marchés publics Sénégal — scraping + alertes sectorielles.",
     description:
       "Plateforme de veille sur les marchés publics sénégalais — scraping automatisé, alertes, filtres sectoriels.",
     tags: ["Scraping", "Automation", "Next.js"],
     category: "data",
     year: "2024",
     accent: "linear-gradient(135deg, #10b981 0%, #064e3b 100%)",
+    problem:
+      "Les PME ratent les appels d'offres parce que les portails officiels sont lents, sans alerte, sans filtre.",
+    role: "Fondateur · full-stack",
+    impact: ["Scraping quotidien ARMP", "Alertes sectorielles email", "Historique 12 mois"],
   },
   {
     id: "saal",
     name: "SAAL Multi Services",
+    tagline: "E-commerce Guinée — recherche sémantique + paiements locaux.",
     description:
       "Plateforme e-commerce pour le marché guinéen — recherche sémantique IA, paiements locaux.",
     tags: ["E-commerce", "AI", "Next.js"],
     category: "web",
     year: "2023",
     accent: "linear-gradient(135deg, #f97316 0%, #9a3412 100%)",
+    problem:
+      "Pas d'Amazon guinéen — paiements internationaux limités, recherche multi-langues mal gérée.",
+    role: "Tech lead",
+    impact: ["Paiements Orange Money GN", "Recherche sémantique multilingue", "Catalogue 500+ SKU"],
   },
   {
     id: "afrirh",
     name: "AfriRH",
+    tagline: "RH multi-pays — paie, ATS, portail employé Sénégal/Guinée.",
     description:
       "Plateforme RH multi-pays — paie, ATS, portail employé. Adapté aux régulations sénégalaises et guinéennes.",
     tags: ["HR", "SaaS", "Multi-tenant"],
     category: "web",
     year: "2024",
     accent: "linear-gradient(135deg, #8b5cf6 0%, #4c1d95 100%)",
+    problem:
+      "Les SaaS RH mondiaux ne gèrent pas le Code du travail sénégalais ni la CNSS guinéenne — les RH bricolent sur Excel.",
+    role: "Architecte & tech lead",
+    impact: ["Paie SN + GN conformes", "Multi-tenant", "Portail employé mobile"],
   },
   {
     id: "ai-assistant",
     name: "AI Assistant SaaS",
+    tagline: "Assistants IA multi-tenant — RAG isolé par client.",
     description:
       "Plateforme SaaS multi-tenant d'assistants IA — isolation données, RAG personnalisé par client.",
     tags: ["AI", "SaaS", "Multi-tenant", "RAG"],
     category: "ai",
     year: "2024",
     accent: "linear-gradient(135deg, #14b8a6 0%, #134e4a 100%)",
+    problem:
+      "Chaque client veut un chatbot sur ses docs, mais ne peut pas partager ses données avec un autre tenant — isolation stricte obligatoire.",
+    role: "Architecte & dev lead",
+    impact: ["Isolation RLS Supabase", "RAG par client", "Onboarding < 5 min"],
   },
   {
     id: "kira",
     name: "Kira Urgence",
+    tagline: "Télémédecine urgence Conakry — triage IA + géoloc.",
     description:
       "Proposition technique pour plateforme de télémédecine/urgence à Conakry — triage IA, géolocalisation.",
     tags: ["Health", "AI", "Telemedicine"],
     category: "ai",
     year: "2024",
     accent: "linear-gradient(135deg, #ef4444 0%, #7f1d1d 100%)",
+    problem:
+      "À Conakry, appeler une ambulance peut prendre une heure — pas de triage, pas de géoloc fiable.",
+    role: "Architecte technique (proposition)",
+    impact: ["Triage IA symptômes", "Dispatch géoloc", "Partenariats hôpitaux ciblés"],
   },
   {
     id: "remuneration",
     name: "SIRIUS Rémunération",
+    tagline: "Moteur de rémunération commerciale — règles + simulation.",
     description:
       "Moteur de calcul de rémunération des commerciaux — règles métier complexes, simulation, dashboard.",
     tags: ["Finance", "Next.js", "SQLite"],
     category: "web",
     year: "2024",
     accent: "linear-gradient(135deg, #eab308 0%, #713f12 100%)",
+    problem:
+      "Le calcul des commissions prenait 2 jours par mois sur Excel — erreurs fréquentes, zéro simulation.",
+    role: "Tech lead",
+    impact: ["Calcul mensuel < 1 min", "Simulateur what-if", "Audit trail complet"],
   },
 ];
 

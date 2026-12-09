@@ -107,11 +107,42 @@ export default function FinderApp() {
               </span>
               <div>
                 <h2>{selectedProject.name}</h2>
-                <p className="finder-detail-year">{selectedProject.year}</p>
+                <p className="finder-detail-year">
+                  {selectedProject.role
+                    ? `${selectedProject.role} · ${selectedProject.year}`
+                    : selectedProject.year}
+                </p>
               </div>
             </div>
 
-            <p className="finder-detail-desc">{selectedProject.description}</p>
+            {selectedProject.tagline && (
+              <p className="finder-detail-tagline">{selectedProject.tagline}</p>
+            )}
+
+            {selectedProject.problem && (
+              <div className="finder-detail-block">
+                <div className="finder-detail-label">Problème</div>
+                <p className="finder-detail-text">{selectedProject.problem}</p>
+              </div>
+            )}
+
+            {selectedProject.impact && selectedProject.impact.length > 0 && (
+              <div className="finder-detail-block">
+                <div className="finder-detail-label">Impact</div>
+                <div className="finder-impact-row">
+                  {selectedProject.impact.map((item) => (
+                    <span key={item} className="finder-impact-pill">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="finder-detail-block">
+              <div className="finder-detail-label">Contexte</div>
+              <p className="finder-detail-text">{selectedProject.description}</p>
+            </div>
 
             <div className="finder-detail-tags">
               {selectedProject.tags.map((tag) => (
@@ -156,6 +187,9 @@ export default function FinderApp() {
                   {iconForProject(project.id, 42)}
                 </div>
                 <span className="finder-item-name">{project.name}</span>
+                {project.tagline && (
+                  <span className="finder-item-tagline">{project.tagline}</span>
+                )}
               </button>
             ))}
           </div>
