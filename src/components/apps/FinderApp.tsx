@@ -1,0 +1,153 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { projects, Project } from "@/data/projects";
+import {
+  FolderIcon,
+  GlobeIcon,
+  ExternalLinkIcon,
+} from "@/components/icons/UIIcons";
+
+const categories = [
+  { id: "all", label: "Tous les projets", emoji: "📁" },
+  { id: "ai", label: "IA / ML", emoji: "🤖" },
+  { id: "web", label: "Web Apps", emoji: "🌐" },
+  { id: "data", label: "Data / Big Data", emoji: "📊" },
+  { id: "mobile", label: "Mobile", emoji: "📱" },
+  { id: "iot", label: "IoT", emoji: "📡" },
+];
+
+const DEFAULT_ACCENT =
+  "linear-gradient(135deg, #0a84ff 0%, #5856d6 100%)";
+
+function ProjectBanner({ project }: { project: Project }) {
+  if (project.screenshot) {
+    return (
+      <div className="project-screenshot">
+        <Image
+          src={project.screenshot}
+          alt={project.name}
+          width={1200}
+          height={700}
+          className="project-screenshot-img"
+          priority
+        />
+      </div>
+    );
+  }
+  return (
+    <div
+      className="project-banner"
+      style={{ background: project.accent ?? DEFAULT_ACCENT }}
+    >
+      <span className="project-banner-emoji">{project.emoji}</span>
+      <span className="project-banner-name">{project.name}</span>
+    </div>
+  );
+}
+
+export default function FinderApp() {
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const filtered =
+    activeCategory === "all"
+      ? projects
+      : projects.filter((p) => p.category === activeCategory);
+
+  return (
+    <div className="finder-container">
+      <div className="finder-sidebar">
+        <div className="finder-sidebar-title">Favoris</div>
+        {categories.map((cat) => (
+          <button
+            key={cat.id}
+            className={`finder-sidebar-item ${activeCategory === cat.id ? "active" : ""}`}
+            onClick={() => {
+              setActiveCategory(cat.id);
+              setSelectedProject(null);
+            }}
+          >
+            <span>{cat.emoji}</span>
+            <span>{cat.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="finder-main">
+        {selectedProject ? (
+          <div className="finder-detail">
+            <button
+              className="finder-back"
+              onClick={() => setSelectedProject(null)}
+            >
+              ← Retour
+            </button>
+
+            <ProjectBanner project={selectedProject} />
+
+            <div className="finder-detail-header">
+              <span className="finder-detail-emoji">
+                {selectedProject.emoji}
+              </span>
+              <div>
+                <h2>{selectedProject.name}</h2>
+                <p className="finder-detail-year">{selectedProject.year}</p>
+              </div>
+            </div>
+
+            <p className="finder-detail-desc">{selectedProject.description}</p>
+
+            <div className="finder-detail-tags">
+              {selectedProject.tags.map((tag) => (
+                <span key={tag} className="finder-tag">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            <div className="finder-detail-links">
+              {selectedProject.url && (
+                <a
+                  href={selectedProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="finder-link finder-link-primary"
+                >
+                  <GlobeIcon size={14} /> Voir le site
+                </a>
+              )}
+              {selectedProject.github && (
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="finder-link"
+                >
+                  <ExternalLinkIcon size={14} /> GitHub
+                </a>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="finder-grid">
+            {filtered.map((project) => (
+              <button
+                key={project.id}
+                className="finder-item"
+                onClick={() => setSelectedProject(project)}
+              >
+                <div className="finder-item-icon">
+                  <FolderIcon size={44} />
+                  <span className="finder-item-emoji">{project.emoji}</span>
+                </div>
+                <span className="finder-item-name">{project.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
