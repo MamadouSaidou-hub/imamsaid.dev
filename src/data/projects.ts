@@ -93,17 +93,23 @@ export const projects: Project[] = [
   {
     id: "educonnect",
     name: "EduConnect Afrika",
-    tagline: "900+ opportunités éducatives africaines — scraping + reco ML.",
+    tagline: "Bourses, formations et emplois pour étudiants africains — IA sur-mesure.",
     description:
-      "Agrégateur de 900+ opportunités éducatives en Afrique — scraping intelligent, moteur de recommandation ML.",
+      "Plateforme d'orientation et d'opportunités pour étudiants africains — scraping automatisé de 16 000+ offres, moteur de recommandation IA basé sur le profil, alertes temps réel sur bourses et formations.",
     tags: ["AI", "ML", "Scraping", "Next.js"],
     category: "ai",
     year: "2024",
+    url: "https://www.educonnectafrika.com",
     accent: "linear-gradient(135deg, #3b82f6 0%, #1e3a8a 100%)",
     problem:
-      "Les étudiants africains perdent des bourses parce que les annonces sont éparpillées sur 50+ sites et expirent sans alerte.",
+      "Les étudiants africains perdent des bourses parce que les annonces sont éparpillées sur des dizaines de sites et expirent sans alerte.",
     role: "Fondateur · full-stack",
-    impact: ["900+ opportunités", "Reco ML personnalisée", "500+ étudiants formés"],
+    impact: [
+      "16 318 offres publiées",
+      "1 080 opportunités ouvertes",
+      "458 bourses · 606 emplois",
+      "13 pays couverts",
+    ],
   },
   {
     id: "lokeur",
