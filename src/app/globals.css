@@ -2294,12 +2294,147 @@ body {
    Responsive — mobile adjustments
    ============================================ */
 
+/* ============================================
+   Responsive — narrow desktop (tablet-ish, 768–1100px)
+   ============================================ */
+
+@media (max-width: 1100px) {
+  /* Hide secondary menus to avoid overflow. */
+  .menu-bar-left .menu-bar-item-wrapper:nth-child(5),   /* Présentation */
+  .menu-bar-left .menu-bar-item-wrapper:nth-child(6) {  /* Aller */
+    display: none;
+  }
+  .menu-bar-date { display: none; }
+}
+
+@media (max-width: 900px) {
+  /* Even tighter — keep only Apple + app name + Fichier + Aide */
+  .menu-bar-left .menu-bar-item-wrapper:nth-child(4) {  /* Édition */
+    display: none;
+  }
+  .menu-bar-app-name {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .dock-container { gap: 3px; padding: 4px 6px; border-radius: 18px; }
+  :root { --dock-icon-size: 42px; }
+}
+
+/* ============================================
+   Responsive — mobile (<768px, iOS view)
+   ============================================ */
+
 @media (max-width: 767px) {
-  .finder-sidebar { width: 140px; }
+  /* Safety nets: no horizontal scroll ever on mobile. */
+  html, body { overflow-x: hidden; }
+
+  /* Finder inside iOS */
+  .finder-sidebar { width: 128px; padding: 8px 0; }
+  .finder-sidebar-item { font-size: 12px; padding: 5px 10px; }
   .finder-grid { grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
-  .about-header { flex-direction: column; text-align: center; }
-  .about-photo { width: 80px; height: 80px; }
-  .classroom-stats { flex-direction: column; }
-  .notes-sidebar { width: 160px; }
-  .activity-bar-label { min-width: 80px; }
+  .finder-main { padding: 12px; }
+  .finder-detail-header h2 { font-size: 16px; }
+  .finder-detail-desc { font-size: 13px; }
+  .project-banner { aspect-ratio: 16 / 8; }
+  .project-banner-name { font-size: 18px; }
+
+  /* About */
+  .about-container { padding: 20px 16px; }
+  .about-header { flex-direction: column; text-align: center; gap: 14px; }
+  .about-photo { width: 92px; height: 92px; }
+  .about-name { font-size: 20px; }
+  .about-card { padding: 12px; gap: 10px; }
+
+  /* Classroom */
+  .classroom-container { padding: 14px; }
+  .classroom-stats { flex-direction: column; gap: 8px; }
+  .classroom-stat { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 10px 14px; }
+  .classroom-course-header { flex-wrap: wrap; gap: 8px; }
+  .classroom-course-students { width: 100%; text-align: left; font-size: 11px; }
+
+  /* Notes */
+  .notes-sidebar { width: 150px; }
+  .notes-main { padding: 16px; }
+  .notes-title { font-size: 17px; }
+  .notes-body { font-size: 13px; }
+
+  /* Mail */
+  .mail-toolbar { padding: 6px 10px; gap: 4px; overflow-x: auto; }
+  .mail-toolbar-btn { font-size: 12px; padding: 4px 8px; white-space: nowrap; }
+  .mail-field { padding: 6px 12px; }
+
+  /* Safari */
+  .safari-content { padding: 16px; }
+  .safari-card { padding: 10px 12px; gap: 10px; }
+  .safari-card-label { font-size: 13px; }
+  .safari-card-desc { font-size: 11px; }
+
+  /* Activity Monitor */
+  .activity-container { padding: 12px; }
+  .activity-bar-label { min-width: 90px; font-size: 11px; }
+  .activity-bar-value { font-size: 10px; }
+
+  /* Login screen */
+  .login-screen { padding: 32px 16px 24px; }
+  .login-time { font-size: 64px; }
+  .login-date { font-size: 14px; }
+  .login-avatar { width: 92px; height: 92px; }
+  .login-name { font-size: 18px; }
+  .login-password { width: 190px; }
+  .login-bottom { gap: 16px; font-size: 11px; }
+
+  /* iOS screen + safe area */
+  .ios-screen {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .ios-home { padding: 12px; }
+  .ios-app-grid { gap: 16px; padding: 12px 4px 20px; }
+  .ios-app-icon { width: 58px; height: 58px; }
+  .ios-app-label { font-size: 10.5px; }
+  .ios-widget-title { font-size: 16px; }
+  .ios-widget-subtitle { font-size: 13px; }
+
+  /* iOS app view — true fullscreen on mobile */
+  .ios-app-view {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    border-radius: 0;
+    z-index: 100;
+  }
+  .ios-app-content { padding-bottom: 24px; }
+
+  /* Terminal — tap to focus feels better when the prompt is comfortable */
+  .terminal-container { padding: 10px; font-size: 12px; }
+  .terminal-prompt { font-size: 12px; }
+
+  /* Spotlight */
+  .spotlight-backdrop { padding-top: 12vh; }
+  .spotlight-input { font-size: 17px; }
+  .spotlight-result { grid-template-columns: 56px 1fr; }
+  .spotlight-result-sub { display: none; }
+
+  /* About This Mac modal */
+  .about-mac-body { padding: 18px 18px 22px; }
+  .about-mac-spec { grid-template-columns: 100px 1fr; font-size: 11.5px; gap: 8px; }
+
+  /* Trays — tighter min width so they don't overflow the viewport */
+  .tray-panel { min-width: 220px; max-width: calc(100vw - 20px); }
+
+  /* Boot screen — slightly smaller */
+  .boot-progress-track { width: 160px; }
+}
+
+/* ============================================
+   Very small screens (<380px, iPhone SE)
+   ============================================ */
+
+@media (max-width: 380px) {
+  .ios-app-grid { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .ios-app-icon { width: 54px; height: 54px; }
+  .login-time { font-size: 52px; }
+  .finder-sidebar { width: 112px; }
 }

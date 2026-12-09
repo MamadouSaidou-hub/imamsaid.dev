@@ -35,6 +35,21 @@ interface WindowStore {
   updateSize: (id: AppId, width: number, height: number) => void;
 }
 
+/** Clamp a window's size + position so it always fits inside the viewport. */
+function fitToViewport(w: WindowState): WindowState {
+  if (typeof window === "undefined") return w;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  // Reserve 28px top (menu bar) and 80px bottom (dock).
+  const maxW = Math.max(320, vw - 20);
+  const maxH = Math.max(280, vh - 28 - 80 - 20);
+  const width = Math.min(w.size.width, maxW);
+  const height = Math.min(w.size.height, maxH);
+  const x = Math.max(0, Math.min(w.position.x, vw - width - 10));
+  const y = Math.max(28, Math.min(w.position.y, vh - height - 90));
+  return { ...w, size: { width, height }, position: { x, y } };
+}
+
 const defaultWindows: Record<AppId, WindowState> = {
   finder: {
     id: "finder",
@@ -126,16 +141,14 @@ export const useWindowStore = create<WindowStore>((set) => ({
   openWindow: (id) =>
     set((state) => {
       const newZ = state.topZIndex + 1;
+      const fitted = fitToViewport({
+        ...state.windows[id],
+        isOpen: true,
+        isMinimized: false,
+        zIndex: newZ,
+      });
       return {
-        windows: {
-          ...state.windows,
-          [id]: {
-            ...state.windows[id],
-            isOpen: true,
-            isMinimized: false,
-            zIndex: newZ,
-          },
-        },
+        windows: { ...state.windows, [id]: fitted },
         topZIndex: newZ,
         activeWindow: id,
       };
