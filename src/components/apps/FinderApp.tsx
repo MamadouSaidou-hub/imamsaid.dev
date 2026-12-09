@@ -8,14 +8,26 @@ import {
   GlobeIcon,
   ExternalLinkIcon,
 } from "@/components/icons/UIIcons";
+import {
+  AllProjectsIcon,
+  AiIcon,
+  WebIcon,
+  DataIcon,
+  MobileIcon,
+  IotIcon,
+} from "@/components/icons/FinderSidebarIcons";
 
-const categories = [
-  { id: "all", label: "Tous les projets", emoji: "📁" },
-  { id: "ai", label: "IA / ML", emoji: "🤖" },
-  { id: "web", label: "Web Apps", emoji: "🌐" },
-  { id: "data", label: "Data / Big Data", emoji: "📊" },
-  { id: "mobile", label: "Mobile", emoji: "📱" },
-  { id: "iot", label: "IoT", emoji: "📡" },
+const categories: {
+  id: string;
+  label: string;
+  icon: React.ReactNode;
+}[] = [
+  { id: "all", label: "Tous les projets", icon: <AllProjectsIcon /> },
+  { id: "ai", label: "IA / ML", icon: <AiIcon /> },
+  { id: "web", label: "Web Apps", icon: <WebIcon /> },
+  { id: "data", label: "Data / Big Data", icon: <DataIcon /> },
+  { id: "mobile", label: "Mobile", icon: <MobileIcon /> },
+  { id: "iot", label: "IoT", icon: <IotIcon /> },
 ];
 
 const DEFAULT_ACCENT =
@@ -69,7 +81,7 @@ export default function FinderApp() {
               setSelectedProject(null);
             }}
           >
-            <span>{cat.emoji}</span>
+            <span className="finder-sidebar-icon">{cat.icon}</span>
             <span>{cat.label}</span>
           </button>
         ))}

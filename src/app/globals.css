@@ -1293,6 +1293,16 @@ body {
   border-radius: 0;
 }
 
+.finder-sidebar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.finder-sidebar-icon svg { display: block; }
+
 .finder-sidebar-item:hover {
   background: rgba(255, 255, 255, 0.05);
 }
