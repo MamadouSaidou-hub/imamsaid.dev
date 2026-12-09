@@ -5,6 +5,14 @@ import { motion } from "framer-motion";
 import {
   WifiIcon,
   BatteryIcon,
+  LockIcon,
+  BluetoothIcon,
+  AirDropIcon,
+  MoonIcon,
+  SunIcon,
+  SpeakerIcon,
+  CalendarIcon,
+  BoltIcon,
 } from "@/components/icons/UIIcons";
 
 /* ----------------------------------------------------------- Shared tray shell */
@@ -64,7 +72,7 @@ export function WifiTray() {
               </span>
               {n.locked && (
                 <span className="tray-row-sub" aria-label="protégé">
-                  🔒
+                  <LockIcon size={12} />
                 </span>
               )}
             </div>
@@ -97,7 +105,7 @@ export function BatteryTray() {
         </div>
         <div className="tray-row">
           <span className="tray-row-main">
-            <span>⚡</span>
+            <BoltIcon size={12} />
             <span>Charge rapide activée</span>
           </span>
         </div>
@@ -116,7 +124,7 @@ function Tile({
   onToggle,
 }: {
   label: string;
-  icon: string;
+  icon: React.ReactNode;
   active?: boolean;
   onToggle?: () => void;
 }) {
@@ -145,25 +153,25 @@ export function ControlCenterTray() {
       <div className="control-grid">
         <Tile
           label="Wi-Fi"
-          icon="📶"
+          icon={<WifiIcon size={14} />}
           active={wifi}
           onToggle={() => setWifi((v) => !v)}
         />
         <Tile
           label="Bluetooth"
-          icon="🔵"
+          icon={<BluetoothIcon size={14} />}
           active={bluetooth}
           onToggle={() => setBluetooth((v) => !v)}
         />
         <Tile
           label="AirDrop"
-          icon="📡"
+          icon={<AirDropIcon size={14} />}
           active={airdrop}
           onToggle={() => setAirdrop((v) => !v)}
         />
         <Tile
           label="Concentration"
-          icon="🌙"
+          icon={<MoonIcon size={14} />}
           active={focus}
           onToggle={() => setFocus((v) => !v)}
         />
@@ -171,7 +179,7 @@ export function ControlCenterTray() {
 
       <div className="tray-section">
         <div className="slider-row">
-          <span className="slider-icon">☀️</span>
+          <span className="slider-icon"><SunIcon size={14} /></span>
           <div className="slider-wrap">
             <div
               className="slider-fill"
@@ -189,7 +197,7 @@ export function ControlCenterTray() {
           </div>
         </div>
         <div className="slider-row">
-          <span className="slider-icon">🔊</span>
+          <span className="slider-icon"><SpeakerIcon size={14} /></span>
           <div className="slider-wrap">
             <div className="slider-fill" style={{ width: `${volume}%` }} />
             <input
@@ -257,7 +265,7 @@ export function DateTray() {
         <div className="tray-caption">Prochain rendez-vous</div>
         <div className="tray-row">
           <span className="tray-row-main">
-            <span>📅</span>
+            <CalendarIcon size={14} />
             <span>Disponible pour une mission — écris-moi !</span>
           </span>
         </div>

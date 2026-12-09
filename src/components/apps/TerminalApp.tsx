@@ -47,7 +47,7 @@ function usageTable(): string {
     ["echo <texte>", "Répète le texte"],
     ["history", "Historique des commandes"],
     ["clear", "Vide le terminal"],
-    ["sudo rm -rf /", "⚠️  à tester"],
+    ["sudo rm -rf /", "(à tester)"],
   ];
   const w = Math.max(...rows.map((r) => r[0].length));
   return rows.map(([cmd, desc]) => `  ${cmd.padEnd(w)}   ${desc}`).join("\n");
@@ -78,7 +78,7 @@ function formatProjects(): string {
   return projects
     .map(
       (p) =>
-        `  ${p.emoji}  ${p.id.padEnd(20)}  ${p.name.padEnd(28)} ${p.year}  [${p.category}]`
+        `  ${p.id.padEnd(20)}  ${p.name.padEnd(28)} ${p.year}  [${p.category}]`
     )
     .join("\n");
 }
@@ -87,7 +87,7 @@ function catProject(id: string): string {
   const p = projects.find((x) => x.id === id.toLowerCase());
   if (!p) return `cat: ${id}: aucun projet avec cet id. Essayez 'ls projects'.`;
   const lines = [
-    `${p.emoji}  ${p.name}  (${p.year})`,
+    `${p.name}  (${p.year})`,
     "─".repeat(50),
     p.description,
     "",
@@ -196,7 +196,7 @@ export default function TerminalApp() {
             );
           } else {
             openWindow(appId);
-            push("ok", `✓ Ouverture de ${appId}…`);
+            push("ok", `Ouverture de ${appId}…`);
           }
           break;
         }
@@ -207,17 +207,17 @@ export default function TerminalApp() {
           push(
             "output",
             [
-              `📊 Projets livrés : ${stats.projects}`,
-              `🎓 Formés         : ${stats.trained}`,
-              `🌍 Pays           : ${stats.countries}`,
-              `🏆 IndabaX        : ${stats.topIndaba}`,
-              `🏅 GalsenAI       : ${stats.galsenAI}`,
+              `Projets livrés : ${stats.projects}`,
+              `Formés         : ${stats.trained}`,
+              `Pays           : ${stats.countries}`,
+              `IndabaX        : ${stats.topIndaba}`,
+              `GalsenAI       : ${stats.galsenAI}`,
             ].join("\n")
           );
           break;
         case "contact":
           openWindow("mail");
-          push("ok", "✓ Mail ouvert — j'attends votre message.");
+          push("ok", "Mail ouvert — j'attends votre message.");
           break;
         case "neofetch":
           push(
@@ -252,8 +252,8 @@ export default function TerminalApp() {
           break;
         case "sudo": {
           if (arg === "rm -rf /") {
-            push("warn", "⚠️  Nice try. Ce portfolio est un simulateur — rien à détruire ici.");
-            push("output", "Mais si tu veux vraiment casser quelque chose, envoie-moi un CDI difficile 😉");
+            push("warn", "Nice try. Ce portfolio est un simulateur — rien à détruire ici.");
+            push("output", "Mais si tu veux vraiment casser quelque chose, envoie-moi un CDI difficile.");
           } else {
             push("error", `sudo: ${arg || "(rien)"}: not permitted.`);
           }
@@ -261,7 +261,7 @@ export default function TerminalApp() {
         }
         case "exit":
         case "logout":
-          push("ok", "👋  À bientôt !");
+          push("ok", "À bientôt !");
           break;
         default:
           push(

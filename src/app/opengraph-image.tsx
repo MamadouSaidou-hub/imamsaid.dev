@@ -49,7 +49,7 @@ export default function OpengraphImage() {
               color: "rgba(255,255,255,0.78)",
             }}
           >
-            Portfolio OS · Dakar, Sénégal 🇸🇳
+            Portfolio OS · Dakar, Sénégal
           </div>
         </div>
 
@@ -99,22 +99,24 @@ export default function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              gap: 14,
-              padding: "10px 16px",
-              background: "rgba(255,255,255,0.12)",
+              gap: 12,
+              padding: "12px 20px",
+              background: "rgba(255,255,255,0.1)",
               borderRadius: 24,
               border: "1px solid rgba(255,255,255,0.25)",
-              fontSize: 44,
+              fontSize: 22,
+              fontWeight: 500,
+              color: "rgba(255,255,255,0.9)",
+              letterSpacing: "0.01em",
             }}
           >
-            <span>📁</span>
-            <span>💻</span>
-            <span>👤</span>
-            <span>✉️</span>
-            <span>🧭</span>
-            <span>📈</span>
-            <span>🎓</span>
-            <span>📝</span>
+            <span>Projets</span>
+            <span style={{ opacity: 0.4 }}>·</span>
+            <span>Terminal</span>
+            <span style={{ opacity: 0.4 }}>·</span>
+            <span>Compétences</span>
+            <span style={{ opacity: 0.4 }}>·</span>
+            <span>Contact</span>
           </div>
 
           <div

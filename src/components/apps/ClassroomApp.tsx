@@ -6,6 +6,7 @@ import {
   BookOpenIcon,
   BuildingIcon,
 } from "@/components/icons/UIIcons";
+import { iconForCourse } from "@/components/icons/ProjectThemeIcons";
 
 const courses = [
   {
@@ -19,7 +20,6 @@ const courses = [
       "NLP",
       "Computer Vision",
     ],
-    emoji: "🧠",
   },
   {
     id: 2,
@@ -27,7 +27,6 @@ const courses = [
     institution: "DIT — Master 2",
     students: "40+",
     topics: ["Spark", "Airflow", "Kafka", "Data Modeling", "ETL Pipelines"],
-    emoji: "⚙️",
   },
   {
     id: 3,
@@ -35,7 +34,6 @@ const courses = [
     institution: "AfriAI Solutions — Workshops",
     students: "200+",
     topics: ["Prompt Engineering", "LLMs", "RAG", "AI for Business"],
-    emoji: "🤖",
   },
   {
     id: 4,
@@ -43,7 +41,6 @@ const courses = [
     institution: "DIT & Formations pro",
     students: "60+",
     topics: ["DAX", "Data Modeling", "Dashboards", "KPI Design"],
-    emoji: "📊",
   },
   {
     id: 5,
@@ -51,7 +48,6 @@ const courses = [
     institution: "AfriAI Solutions",
     students: "100+",
     topics: ["React/Next.js", "FastAPI", "PostgreSQL", "Docker"],
-    emoji: "💻",
   },
 ];
 
@@ -85,7 +81,9 @@ export default function ClassroomApp() {
         {courses.map((course) => (
           <div key={course.id} className="classroom-course">
             <div className="classroom-course-header">
-              <span className="classroom-course-emoji">{course.emoji}</span>
+              <span className="classroom-course-icon">
+                {iconForCourse(course.id, 28)}
+              </span>
               <div>
                 <h3>{course.title}</h3>
                 <p className="classroom-course-institution">

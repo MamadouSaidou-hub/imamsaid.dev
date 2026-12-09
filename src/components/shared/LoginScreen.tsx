@@ -3,6 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import {
+  WeatherSun,
+  WeatherPartlyCloudy,
+  WeatherFog,
+  WeatherRain,
+  WeatherSnow,
+  WeatherStorm,
+} from "@/components/icons/UIIcons";
 
 interface LoginScreenProps {
   onUnlock: () => void;
@@ -14,17 +22,17 @@ interface WeatherState {
   loading: boolean;
 }
 
-// Minimal Open-Meteo weather-code → emoji mapping (no API key needed).
-function codeToEmoji(code: number | null): string {
-  if (code == null) return "☀️";
-  if (code === 0) return "☀️";
-  if (code <= 3) return "⛅";
-  if (code <= 48) return "🌫️";
-  if (code <= 67) return "🌧️";
-  if (code <= 77) return "❄️";
-  if (code <= 82) return "🌦️";
-  if (code <= 86) return "🌨️";
-  return "⛈️";
+// Open-Meteo weather code → icon component (no API key needed).
+function WeatherGlyph({ code }: { code: number | null }) {
+  if (code == null) return <WeatherSun />;
+  if (code === 0) return <WeatherSun />;
+  if (code <= 3) return <WeatherPartlyCloudy />;
+  if (code <= 48) return <WeatherFog />;
+  if (code <= 67) return <WeatherRain />;
+  if (code <= 77) return <WeatherSnow />;
+  if (code <= 82) return <WeatherRain />;
+  if (code <= 86) return <WeatherSnow />;
+  return <WeatherStorm />;
 }
 
 export default function LoginScreen({ onUnlock }: LoginScreenProps) {
@@ -104,8 +112,8 @@ export default function LoginScreen({ onUnlock }: LoginScreenProps) {
         <div className="login-date">{dateStr}</div>
         <div className="login-time">{timeStr}</div>
         <div className="login-weather">
-          <span className="login-weather-emoji">
-            {codeToEmoji(weather.code)}
+          <span className="login-weather-icon">
+            <WeatherGlyph code={weather.code} />
           </span>
           <span className="login-weather-temp">
             {weather.loading
@@ -174,9 +182,9 @@ export default function LoginScreen({ onUnlock }: LoginScreenProps) {
 
       {/* Bottom bar */}
       <div className="login-bottom">
-        <span className="login-bottom-item">⏻ Éteindre</span>
-        <span className="login-bottom-item">↻ Redémarrer</span>
-        <span className="login-bottom-item">💤 Veille</span>
+        <span className="login-bottom-item">Éteindre</span>
+        <span className="login-bottom-item">Redémarrer</span>
+        <span className="login-bottom-item">Veille</span>
       </div>
     </motion.div>
   );

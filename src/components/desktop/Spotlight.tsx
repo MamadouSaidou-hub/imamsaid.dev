@@ -143,7 +143,7 @@ export default function Spotlight() {
       items.push({
         id: `project:${p.id}`,
         kind: "project",
-        title: `${p.emoji}  ${p.name}`,
+        title: p.name,
         subtitle: `${p.year} · ${p.tags.slice(0, 3).join(" · ")}`,
         keywords: `${p.name} ${p.description} ${p.tags.join(" ")} ${p.category}`,
         action: () => {

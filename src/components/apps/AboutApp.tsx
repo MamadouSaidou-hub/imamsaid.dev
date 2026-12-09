@@ -7,6 +7,12 @@ import {
   GraduationCapIcon,
   AwardIcon,
 } from "@/components/icons/UIIcons";
+import {
+  TrophyIcon,
+  MedalIcon,
+  GraduationIcon,
+  EarthIcon,
+} from "@/components/icons/ProjectThemeIcons";
 import PrintableCV from "@/components/shared/PrintableCV";
 
 export default function AboutApp() {
@@ -84,10 +90,18 @@ export default function AboutApp() {
           <AwardIcon size={20} />
           <div>
             <h3>Réalisations</h3>
-            <p>🏆 Top 10 IndabaX — Deep Learning Indaba</p>
-            <p>🏅 Champion GalsenAI Hackathon</p>
-            <p>🎓 500+ personnes formées en IA/ML</p>
-            <p>🌍 15+ projets livrés dans 5 pays</p>
+            <p className="about-achievement">
+              <TrophyIcon size={14} /> Top 10 IndabaX — Deep Learning Indaba
+            </p>
+            <p className="about-achievement">
+              <MedalIcon size={14} /> Champion GalsenAI Hackathon
+            </p>
+            <p className="about-achievement">
+              <GraduationIcon size={14} /> 500+ personnes formées en IA/ML
+            </p>
+            <p className="about-achievement">
+              <EarthIcon size={14} /> 15+ projets livrés dans 5 pays
+            </p>
           </div>
         </div>
       </div>

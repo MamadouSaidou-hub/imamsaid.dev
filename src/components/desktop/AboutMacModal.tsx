@@ -18,7 +18,7 @@ const SPECS: [string, string][] = [
   ["Stockage", `${stats.projects} projets livrés · ${stats.countries} pays`],
   ["Formation", "500+ personnes formées en IA/ML"],
   ["Distinctions", "Top 10 IndabaX · Champion GalsenAI"],
-  ["Base", "Dakar, Sénégal 🇸🇳"],
+  ["Base", "Dakar, Sénégal"],
 ];
 
 export default function AboutMacModal({ onClose }: Props) {

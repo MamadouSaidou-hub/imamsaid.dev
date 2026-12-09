@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import { projects, Project } from "@/data/projects";
 import {
-  FolderIcon,
   GlobeIcon,
   ExternalLinkIcon,
 } from "@/components/icons/UIIcons";
@@ -16,6 +15,7 @@ import {
   MobileIcon,
   IotIcon,
 } from "@/components/icons/FinderSidebarIcons";
+import { iconForProject } from "@/components/icons/ProjectThemeIcons";
 
 const categories: {
   id: string;
@@ -53,7 +53,9 @@ function ProjectBanner({ project }: { project: Project }) {
       className="project-banner"
       style={{ background: project.accent ?? DEFAULT_ACCENT }}
     >
-      <span className="project-banner-emoji">{project.emoji}</span>
+      <span className="project-banner-icon">
+        {iconForProject(project.id, 56)}
+      </span>
       <span className="project-banner-name">{project.name}</span>
     </div>
   );
@@ -100,8 +102,8 @@ export default function FinderApp() {
             <ProjectBanner project={selectedProject} />
 
             <div className="finder-detail-header">
-              <span className="finder-detail-emoji">
-                {selectedProject.emoji}
+              <span className="finder-detail-icon">
+                {iconForProject(selectedProject.id, 36)}
               </span>
               <div>
                 <h2>{selectedProject.name}</h2>
@@ -151,8 +153,7 @@ export default function FinderApp() {
                 onClick={() => setSelectedProject(project)}
               >
                 <div className="finder-item-icon">
-                  <FolderIcon size={44} />
-                  <span className="finder-item-emoji">{project.emoji}</span>
+                  {iconForProject(project.id, 42)}
                 </div>
                 <span className="finder-item-name">{project.name}</span>
               </button>

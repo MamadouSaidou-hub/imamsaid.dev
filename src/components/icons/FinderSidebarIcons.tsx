@@ -44,15 +44,16 @@ export function AllProjectsIcon({ size = 16 }: Props) {
   );
 }
 
-/** Brain / sparkles — "IA / ML" (purple) */
+/** Chip with nodes — "IA / ML" (purple) */
 export function AiIcon({ size = 16 }: Props) {
   return stroke(
     "#bf5af2",
     size,
     <>
-      {/* Sparkle */}
-      <path d="M8 2.5v2.2M8 11.3v2.2M2.5 8h2.2M11.3 8h2.2M4.3 4.3l1.5 1.5M10.2 10.2l1.5 1.5M11.7 4.3l-1.5 1.5M5.8 10.2l-1.5 1.5" />
-      <circle cx="8" cy="8" r="1.8" fill="#bf5af2" stroke="none" />
+      <rect x="4" y="4" width="8" height="8" rx="1.2" />
+      <rect x="6.2" y="6.2" width="3.6" height="3.6" rx="0.6" fill="#bf5af2" stroke="none" />
+      {/* Pins */}
+      <path d="M8 2.2V4M8 12v1.8M2.2 8H4M12 8h1.8M5 2.4V4M11 2.4V4M5 12v1.6M11 12v1.6M2.4 5H4M2.4 11H4M12 5h1.6M12 11h1.6" />
     </>
   );
 }

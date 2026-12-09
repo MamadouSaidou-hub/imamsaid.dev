@@ -161,7 +161,7 @@ export default function IOSHome() {
                   Senior AI/Data Engineer
                 </div>
                 <div className="ios-widget-detail">
-                  CTO @ AfriAI Solutions · Dakar, 🇸🇳
+                  CTO @ AfriAI Solutions · Dakar, Sénégal
                 </div>
               </div>
             </div>
