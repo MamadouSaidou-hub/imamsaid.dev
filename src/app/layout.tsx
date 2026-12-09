@@ -2,10 +2,18 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 
-// Canonical URL — override at deploy time with NEXT_PUBLIC_SITE_URL.
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ??
-  "https://imam-said.dev";
+// Canonical URL resolution, in order of priority:
+//   1. NEXT_PUBLIC_SITE_URL   — set when the user has a custom domain
+//   2. VERCEL_PROJECT_PRODUCTION_URL — Vercel-injected at build time
+//   3. localhost fallback for local dev
+const SITE_URL = (() => {
+  const raw =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000");
+  return raw.replace(/\/$/, "");
+})();
 
 const TITLE = "Imam-Said · Senior AI/Data Engineer & CTO @ AfriAI Solutions";
 const DESCRIPTION =
