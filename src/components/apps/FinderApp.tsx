@@ -33,19 +33,51 @@ const categories: {
 const DEFAULT_ACCENT =
   "linear-gradient(135deg, #0a84ff 0%, #5856d6 100%)";
 
-function ProjectBanner({ project }: { project: Project }) {
-  if (project.screenshot) {
-    return (
-      <div className="project-screenshot">
+// Pretty-print a URL as the browser chrome would: no scheme, no trailing slash.
+function prettyUrl(url?: string): string {
+  if (!url) return "localhost";
+  return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
+}
+
+function BrowserFrame({
+  src,
+  alt,
+  url,
+}: {
+  src: string;
+  alt: string;
+  url?: string;
+}) {
+  return (
+    <div className="browser-frame">
+      <div className="browser-chrome">
+        <span className="chrome-dot chrome-dot-red" />
+        <span className="chrome-dot chrome-dot-amber" />
+        <span className="chrome-dot chrome-dot-green" />
+        <span className="chrome-url">{prettyUrl(url)}</span>
+      </div>
+      <div className="browser-view">
         <Image
-          src={project.screenshot}
-          alt={project.name}
+          src={src}
+          alt={alt}
           width={1200}
           height={700}
-          className="project-screenshot-img"
+          className="browser-view-img"
           priority
         />
       </div>
+    </div>
+  );
+}
+
+function ProjectBanner({ project }: { project: Project }) {
+  if (project.screenshot) {
+    return (
+      <BrowserFrame
+        src={project.screenshot}
+        alt={project.name}
+        url={project.url}
+      />
     );
   }
   return (
@@ -62,6 +94,67 @@ function ProjectBanner({ project }: { project: Project }) {
   );
 }
 
+function FeaturedCard({
+  project,
+  onOpen,
+}: {
+  project: Project;
+  onOpen: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="finder-featured"
+      onClick={onOpen}
+    >
+      {project.screenshot ? (
+        <div className="finder-featured-media">
+          <Image
+            src={project.screenshot}
+            alt={project.name}
+            width={1200}
+            height={700}
+            className="finder-featured-img"
+            priority
+          />
+          {project.tagline && (
+            <div className="finder-featured-caption">{project.tagline}</div>
+          )}
+        </div>
+      ) : (
+        <div
+          className="finder-featured-media finder-featured-fallback"
+          style={{ ["--project-accent" as string]: project.accent ?? DEFAULT_ACCENT }}
+        >
+          <span className="project-banner-glow" aria-hidden />
+          <span className="finder-featured-icon">
+            {iconForProject(project.id, 80)}
+          </span>
+        </div>
+      )}
+
+      <div className="finder-featured-body">
+        <div className="finder-featured-head">
+          <span className="finder-featured-icon-sm">
+            {iconForProject(project.id, 22)}
+          </span>
+          <span className="finder-featured-name">{project.name}</span>
+          <span className="finder-featured-badge">À la une</span>
+        </div>
+        {project.impact && project.impact.length > 0 && (
+          <div className="finder-featured-impact">
+            {project.impact.slice(0, 3).map((item) => (
+              <span key={item} className="finder-featured-metric">
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </button>
+  );
+}
+
 export default function FinderApp() {
   const [activeCategory, setActiveCategory] = useState("all");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -70,6 +163,9 @@ export default function FinderApp() {
     activeCategory === "all"
       ? projects
       : projects.filter((p) => p.category === activeCategory);
+
+  const featured = filtered.filter((p) => p.featured);
+  const rest = filtered.filter((p) => !p.featured);
 
   return (
     <div className="finder-container">
@@ -176,23 +272,37 @@ export default function FinderApp() {
             </div>
           </div>
         ) : (
-          <div className="finder-grid">
-            {filtered.map((project) => (
-              <button
-                key={project.id}
-                className="finder-item"
-                onClick={() => setSelectedProject(project)}
-              >
-                <div className="finder-item-icon">
-                  {iconForProject(project.id, 42)}
-                </div>
-                <span className="finder-item-name">{project.name}</span>
-                {project.tagline && (
-                  <span className="finder-item-tagline">{project.tagline}</span>
-                )}
-              </button>
-            ))}
-          </div>
+          <>
+            {featured.length > 0 && (
+              <div className="finder-featured-row">
+                {featured.map((project) => (
+                  <FeaturedCard
+                    key={project.id}
+                    project={project}
+                    onOpen={() => setSelectedProject(project)}
+                  />
+                ))}
+              </div>
+            )}
+
+            <div className="finder-grid">
+              {rest.map((project) => (
+                <button
+                  key={project.id}
+                  className="finder-item"
+                  onClick={() => setSelectedProject(project)}
+                >
+                  <div className="finder-item-icon">
+                    {iconForProject(project.id, 42)}
+                  </div>
+                  <span className="finder-item-name">{project.name}</span>
+                  {project.tagline && (
+                    <span className="finder-item-tagline">{project.tagline}</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </div>
