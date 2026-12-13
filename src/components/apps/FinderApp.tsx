@@ -51,10 +51,11 @@ function ProjectBanner({ project }: { project: Project }) {
   return (
     <div
       className="project-banner"
-      style={{ background: project.accent ?? DEFAULT_ACCENT }}
+      style={{ ["--project-accent" as string]: project.accent ?? DEFAULT_ACCENT }}
     >
+      <span className="project-banner-glow" aria-hidden />
       <span className="project-banner-icon">
-        {iconForProject(project.id, 56)}
+        {iconForProject(project.id, 72)}
       </span>
       <span className="project-banner-name">{project.name}</span>
     </div>
