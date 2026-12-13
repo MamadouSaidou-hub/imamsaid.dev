@@ -1435,15 +1435,36 @@ body {
   gap: 6px;
 }
 .finder-impact-pill {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
-  padding: 5px 11px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(48, 209, 88, 0.18), rgba(10, 132, 255, 0.14));
-  border: 0.5px solid rgba(48, 209, 88, 0.3);
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 2px solid rgba(48, 209, 88, 0.55);
   color: var(--macos-text);
 }
-.finder-detail-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.finder-detail-stack {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-top: 4px;
+  border-top: 0.5px solid rgba(255, 255, 255, 0.06);
+}
+.finder-stack-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--macos-text-secondary);
+  opacity: 0.7;
+  flex-shrink: 0;
+  padding-top: 8px;
+}
+.finder-stack-value {
+  font-size: 13px;
+  color: var(--macos-text-secondary);
+  line-height: 1.6;
+  padding-top: 6px;
+}
 .finder-tag {
   font-size: 11px;
   padding: 3px 10px;

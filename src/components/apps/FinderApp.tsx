@@ -145,12 +145,11 @@ export default function FinderApp() {
               <p className="finder-detail-text">{selectedProject.description}</p>
             </div>
 
-            <div className="finder-detail-tags">
-              {selectedProject.tags.map((tag) => (
-                <span key={tag} className="finder-tag">
-                  {tag}
-                </span>
-              ))}
+            <div className="finder-detail-stack">
+              <span className="finder-stack-label">Stack</span>
+              <span className="finder-stack-value">
+                {selectedProject.tags.join(" · ")}
+              </span>
             </div>
 
             <div className="finder-detail-links">
